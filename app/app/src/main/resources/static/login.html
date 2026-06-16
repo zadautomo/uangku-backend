@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Uangku</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { transition: background-color 0.3s; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center h-screen px-4">
+
+    <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-xl w-full max-w-md border border-gray-100 dark:border-gray-700 transition">
+        
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 mb-3 text-2xl">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Masuk ke Uangku</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Kelola finansialmu dengan gerak cepat</p>
+        </div>
+        
+        <form id="form-login" class="space-y-5">
+            
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5">Username</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                        <i class="fa-solid fa-user text-sm"></i>
+                    </span>
+                    <input type="text" id="login-username" placeholder="Masukkan username kamu" required 
+                           class="w-full p-2.5 pl-10 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5">Password</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                        <i class="fa-solid fa-lock text-sm"></i>
+                    </span>
+                    <input type="password" id="login-password" placeholder="Masukkan password" required 
+                           class="w-full p-2.5 pl-10 pr-10 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    
+                    <button type="button" id="btn-intip" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:outline-none">
+                        <i id="ikon-mata" class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-medium">
+                <label class="flex items-center gap-2 text-gray-600 dark:text-gray-400 cursor-pointer">
+                    <input type="checkbox" class="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                    Ingat saya
+                </label>
+                <a href="#" class="text-emerald-600 hover:underline dark:text-emerald-400">Lupa password?</a>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md shadow-emerald-600/20 transition cursor-pointer">
+                Sign In
+            </button>
+        </form>
+
+        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-6">
+          Belum punya akun? <a href="/register.html" class="text-emerald-600 font-semibold hover:underline dark:text-emerald-400">Daftar sekarang</a>
+        </p>
+
+    </div>
+
+    <script>
+        // 1. Logika Mata (Show/Hide Password)
+        const kolomPassword = document.getElementById('login-password');
+        const tombolIntip = document.getElementById('btn-intip');
+        const ikonMata = document.getElementById('ikon-mata');
+
+        tombolIntip.addEventListener('click', () => {
+            if (kolomPassword.type === 'password') {
+                kolomPassword.type = 'text';
+                ikonMata.className = 'fa-solid fa-eye-slash';
+            } else {
+                kolomPassword.type = 'password';
+                ikonMata.className = 'fa-solid fa-eye';
+            }
+        });
+
+        // 2. Logika AJAX Kirim Data ke Backend dengan SweetAlert2
+        document.getElementById('form-login').addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+            
+            const usernameInput = document.getElementById('login-username').value;
+            const passwordInput = kolomPassword.value;
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: usernameInput, password: passwordInput })
+                });
+
+                const hasil = await response.json();
+
+                if (response.ok && hasil.status === 'success') {
+                    // Pop-up Sukses yang Sinkron dengan Tema Dark Mode Uangku
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Login Berhasil!',
+                        text: hasil.message,
+                        background: '#1e293b',
+                        color: '#ffffff',
+                        confirmButtonColor: '#059669',
+                        timer: 1800,
+                        showConfirmButton: false
+                    }).then(() => {
+                        // Simpan data login sementara di memori browser
+                        sessionStorage.setItem('userId', hasil.userId);
+                        sessionStorage.setItem('namaUser', hasil.nama);
+                        
+                        // Alihkan ke halaman dashboard utama
+                        window.location.href = '/index.html';
+                    });
+                } else {
+                    // Pop-up Gagal jika Akun Salah / Tidak Ditemukan
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Login Gagal',
+                        text: hasil.message || 'Username atau Password salah!',
+                        background: '#1e293b',
+                        color: '#ffffff',
+                        confirmButtonColor: '#dc2626'
+                    });
+                }
+            } catch (error) {
+                // Pop-up Gagal Jaringan / Server Mati
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Koneksi Terputus',
+                    text: 'Gagal terhubung ke server backend.',
+                    background: '#1e293b',
+                    color: '#ffffff',
+                    confirmButtonColor: '#dc2626'
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
