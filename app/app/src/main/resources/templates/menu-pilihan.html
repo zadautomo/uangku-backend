@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uangku - Pilih Menu Manajemen Finansial</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            height: 100vh;
+            /* Menggunakan background dark gradasi premium */
+            background: linear-gradient(rgba(21, 23, 26, 0.93), rgba(21, 23, 26, 0.93)), 
+                        url('https://images.unsplash.com/photo-1616077168712-fc6c788bc4ee?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: #fbbf24; /* Warna amber/kuning kost management */
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.15) !important;
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover .icon-box {
+            background: #fbbf24;
+            color: #1e293b;
+            transform: scale(1.08);
+        }
+
+        .btn-custom-outline {
+            border: 2px solid #fbbf24;
+            color: #fbbf24;
+            transition: all 0.2s ease;
+        }
+
+        .btn-custom-outline:hover {
+            background-color: #fbbf24;
+            color: #1e293b;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen relative">
+
+    <!-- Tombol Kembali ke Landing Page di Pojok Kiri Atas -->
+    <div class="absolute top-6 left-6 z-50">
+        <a href="/" class="text-gray-400 hover:text-amber-400 font-medium transition-all flex items-center gap-2 text-sm bg-gray-900/50 backdrop-blur px-4 py-2 rounded-xl border border-gray-800">
+            <i class="fa-solid fa-arrow-left-long"></i> Kembali ke Beranda
+        </a>
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto px-4 text-center mt-8">
+        <!-- Header Utama -->
+        <div class="mb-12">
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-3 flex items-center justify-center gap-3">
+                <i class="fa-solid fa-wallet text-amber-400"></i> UANGKU PORTAL SYSTEM
+            </h1>
+            <p class="text-gray-400 text-base md:text-lg mx-auto max-w-xl">
+                Selamat Datang, <span class="text-amber-400 font-semibold">ZadaUtomo</span>. Silakan pilih menu manajemen keuangan mandiri untuk memantau aliran dana Anda.
+            </p>
+        </div>
+        
+        <!-- Grid Menu Pilihan Interaktif -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto mb-12">
+            
+            <!-- Opsi 1: Pemasukan & Pengeluaran -->
+            <div class="card glass-card text-white p-6 rounded-3xl shadow-2xl flex flex-col items-center">
+                <div class="icon-box mb-4">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 tracking-wide text-amber-400">PEMASUKAN & KELUAR</h3>
+                <p class="text-sm text-gray-300 opacity-80 mb-6 text-center">
+                    Catat mutasi harian, pantau uang masuk, kalkulasi pengeluaran konsumsi harian, serta analisis diagram aliran dana utama secara komparatif.
+                </p>
+                <a href="/dashboard-keuangan" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold rounded-xl transition text-center shadow mt-auto">
+                    Buka Dompet Utama
+                </a>
+            </div>
+            
+            <!-- Opsi 2: Tabungan -->
+            <div class="card glass-card text-white p-6 rounded-3xl shadow-2xl flex flex-col items-center">
+                <div class="icon-box mb-4">
+                    <i class="fa-solid fa-piggy-bank text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 tracking-wide text-amber-400">MANAJEMEN TABUNGAN</h3>
+                <p class="text-sm text-gray-300 opacity-80 mb-6 text-center">
+                    Kelola simpanan masa depan, lakukan pengisian pos dana darurat, pisahkan alokasi impian, serta pantau pertumbuhan akumulasi dana tabungan.
+                </p>
+                <a href="/dashboard-tabungan" class="w-full py-2.5 btn-custom-outline font-bold rounded-xl transition text-center mt-auto">
+                    Buka Pos Tabungan
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Footer Kecil -->
+        <p class="text-xs text-gray-500 tracking-wide">&copy; 2026 Uangku System Platform. All Rights Reserved.</p>
+    </div>
+
+</body>
+</html>
