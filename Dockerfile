@@ -1,12 +1,13 @@
-# Stage 1: Build aplikasi Spring Boot
+# Stage 1: Build
 FROM maven:3.9-eclipse-temurin-17 AS build
-WORKDIR /app
+WORKDIR /workspace
 COPY . .
-RUN mvn clean package -DskipTests -f app/app/pom.xml
+WORKDIR /workspace/app/app
+RUN mvn clean package -DskipTests
 
-# Stage 2: Run aplikasi
+# Stage 2: Run
 FROM eclipse-temurin:17-jre
 WORKDIR /app
-COPY --from=build /app/app/app/target/*.jar app.jar
+COPY --from=build /workspace/app/app/target/*.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
